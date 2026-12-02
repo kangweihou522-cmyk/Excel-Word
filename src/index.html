@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<title>文档工作台</title>
+<link rel="stylesheet" href="app.css">
+<script src="renderer.js" defer></script>
+</head>
+<body>
+<div class="shell">
+  <aside class="rail">
+    <div class="brand"><span class="brand-symbol" aria-hidden="true">▤</span><div><strong>文档工作台</strong><small>EXCEL / WORD</small></div></div>
+    <nav aria-label="主导航">
+      <button class="nav active" data-view="workspace"><span aria-hidden="true">▦</span>文档转换</button>
+      <button class="nav" data-view="memory"><span aria-hidden="true">◈</span>排版记忆</button>
+    </nav>
+    <div class="rail-bottom"><i></i><span>本机工作区</span></div>
+  </aside>
+
+  <main class="main">
+    <header class="appbar">
+      <span id="breadcrumb">工作区 <b>/</b> 文档转换</span>
+      <button id="chatToggle" class="button quiet" aria-expanded="true">✧ ChatGPT 助手</button>
+    </header>
+
+    <div class="workspace" id="workspace">
+      <section class="hero">
+        <div><h1>文档转换</h1><p>导入表格、文档或图片，编辑内容并按你的习惯排版。</p></div>
+        <div class="actions"><button id="pasteOpen" class="button">粘贴内容</button><button id="openFile" class="button primary">↥ 导入文件</button></div>
+      </section>
+
+      <section class="conversion" id="dropZone" aria-label="输入与输出格式">
+        <div class="format"><span id="inputIcon" class="file-symbol excel">X</span><div><small>输入文件</small><strong id="sourceName">研究项目进度.xlsx</strong></div></div>
+        <span class="format-arrow" aria-hidden="true">→</span>
+        <label class="format output"><span id="outputIcon" class="file-symbol word">W</span><span><small>输出格式</small><select id="output" aria-label="输出格式"><option value="docx">Word · DOCX</option><option value="xlsx">Excel · XLSX</option><option value="pptx">PowerPoint · PPTX</option><option value="csv">CSV 表格</option><option value="txt">纯文本 · TXT</option><option value="png">PNG 图片</option></select></span></label>
+      </section>
+
+      <section class="editor card">
+        <div class="card-head"><div><h2>内容预览</h2><span class="muted" id="docInfo"></span></div><div class="actions"><button id="addTable" class="button compact">＋ 表格</button><button id="addText" class="button compact">＋ 段落</button></div></div>
+        <div class="section-bar"><div id="sections" class="sections" aria-label="文档章节"></div><button id="addSection" class="plain" title="新增章节" aria-label="新增章节">＋</button></div>
+        <div class="content" id="preview"></div>
+        <div class="title-row"><label for="docTitle">导出标题</label><input id="docTitle" type="text" maxlength="200"></div>
+        <details id="importDetails" class="source-note"><summary>查看转换范围</summary><p id="importNote"></p></details>
+      </section>
+
+      <section class="style-card card">
+        <div class="card-head"><div><h2>排版设置</h2><span class="muted" id="styleStatus">更改后可在上方预览</span></div><button id="resetStyle" class="plain">恢复默认</button></div>
+        <div class="style-grid">
+          <label>字体<select id="font"></select></label>
+          <label>字号<input id="size" type="number" min="8" max="36" step="1"></label>
+          <label>表格样式<select id="header"><option value="solid">深色表头</option><option value="light">浅色表头</option><option value="plain">简洁表格</option><option value="three">三线表</option></select></label>
+          <label>对齐<select id="align"><option value="left">左对齐</option><option value="center">居中</option><option value="right">右对齐</option></select></label>
+          <label>强调色<input id="color" type="color"></label>
+          <label>页面<select id="orientation"><option value="portrait">纵向</option><option value="landscape">横向</option></select></label>
+          <label>行距<select id="spacing"><option value="1">单倍</option><option value="1.15">1.15 倍</option><option value="1.35">1.35 倍</option><option value="1.5">1.5 倍</option><option value="2">双倍</option></select></label>
+          <label class="check title-check"><input id="title" type="checkbox">添加文档标题</label>
+        </div>
+      </section>
+      <footer class="export-bar">
+        <div><label class="check"><input id="remember" type="checkbox">记住本次排版设置</label><small id="routeLabel"></small></div>
+        <div class="actions"><select id="scope" aria-label="导出范围"><option value="all">全部章节</option><option value="current">当前章节</option></select><button id="export" class="button primary">↓ 导出 Word</button></div>
+      </footer>
+    </div>
+
+    <div class="workspace" id="memory" hidden>
+      <section class="hero"><div><h1>排版记忆</h1><p>在导出时积累排版习惯，下次遇到相同转换场景时自动套用。</p></div></section>
+      <section class="card memory-card">
+        <div class="card-head"><h2>个性化设置</h2><label class="check"><input id="memoryEnabled" type="checkbox">启用排版记忆</label></div>
+        <div class="memory-body"><label for="memoryNotes">长期偏好</label>
+          <p class="muted">启用后，ChatGPT 会参考这些规则。你可以随时修改或清空。</p>
+          <textarea id="memoryNotes" rows="6" maxlength="4000" placeholder="例如：科研表格优先用三线表，保留原始小数位，正文用宋体。"></textarea>
+          <button id="memorySave" class="button primary">保存偏好</button>
+        </div>
+      </section>
+      <section class="card memory-card">
+        <div class="card-head"><h2>已记住的转换场景</h2><button id="memoryClear" class="plain danger">清空记忆</button></div>
+        <div id="profiles" class="memory-body"></div>
+      </section>
+    </div>
+  </main>
+
+  <aside class="assistant" id="assistant">
+    <div class="assistant-head"><span class="spark" aria-hidden="true">✧</span><div><h2>ChatGPT 助手</h2><span id="accountState" class="muted">尚未连接</span></div><button id="closeChat" class="plain close" aria-label="隐藏 ChatGPT 助手">×</button></div>
+    <div class="connect" id="accountActions">
+      <button id="login" class="button">连接 ChatGPT</button><button id="usage" class="plain">查看用量 ↗</button>
+      <button id="models" class="plain" hidden>刷新模型</button><button id="logout" class="plain" hidden>退出</button>
+    </div>
+    <div id="modelBar" class="model-bar" hidden><select id="model" aria-label="ChatGPT 模型"></select><button id="clearChat" class="plain">清空对话</button></div>
+    <div id="chatLog" class="chat-log" aria-live="polite"></div>
+    <form id="chatForm" class="composer">
+      <label class="check include"><input id="include" type="checkbox">附上当前文档摘录与选中文本</label>
+      <div class="compose-input"><textarea id="prompt" placeholder="发消息给 ChatGPT…" rows="3" maxlength="10000" aria-label="消息"></textarea>
+      <button id="send" class="button primary" aria-label="发送消息">↑</button></div>
+    </form>
+  </aside>
+</div>
+
+<dialog id="pasteDialog">
+  <form id="pasteForm">
+    <div class="card-head"><h2>粘贴内容</h2><button type="button" id="pasteCancel" class="plain close" aria-label="取消">×</button></div>
+    <div class="memory-body"><label>输入类型<select id="pasteType"><option value="text">文本段落</option><option value="table">表格（从 Excel 复制）</option></select></label>
+    <textarea id="pasteValue" rows="9" required placeholder="在此处粘贴内容" aria-label="粘贴内容"></textarea>
+    <button class="button primary">载入预览</button></div>
+  </form>
+</dialog>
+<dialog id="confirmDialog">
+  <form method="dialog">
+    <div class="card-head"><h2>清空本机排版记忆？</h2></div>
+    <div class="memory-body"><p>已保存的偏好规则和转换场景将被删除。</p><div class="actions"><button value="cancel" class="button">取消</button><button value="clear" class="button primary">清空</button></div></div>
+  </form>
+</dialog>
+<div id="notice" class="notice" role="status" hidden></div>
+</body>
+</html>
