@@ -60,3 +60,16 @@ test('CSV 导出保护用户输入的公式式文本，保留中文、引号与�
   const again = await readDocument('试验.csv', csv);
   assert.equal(again.sections[0].blocks[0].rows[1][1], '甲,乙\n丙');
 });
+
+test('跨格式转换保留 Excel 日期与时间的显示格式', async () => {
+  const book = new ExcelJS.Workbook();
+  book.properties.date1904 = true;
+  const sheet = book.addWorksheet('时间');
+  sheet.getCell('A1').value = new Date('2026-12-02T08:45:00.000Z');
+  sheet.getCell('A1').numFmt = 'yyyy-mm-dd hh:mm';
+  const source = await readDocument('时间.xlsx', Buffer.from(await book.xlsx.writeBuffer()));
+  assert.equal(source.sections[0].blocks[0].rows[0][0].label, '2026-12-02 08:45');
+  const excel = new ExcelJS.Workbook();
+  await excel.xlsx.load(await exportDocument(source, defaults, 'xlsx'));
+  assert.equal(excel.getWorksheet('时间').getCell('A1').value.toISOString(), '2026-12-02T08:45:00.000Z');
+});

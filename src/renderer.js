@@ -779,6 +779,7 @@ $('logout').addEventListener('click', () => accountAction(async () => {
 }, $('logout')));
 $('usage').addEventListener('click', () => api.usage().catch(report));
 api.onLoginStep(step => {
+  if (!logging) return;
   $('accountState').textContent = { browser: '请在浏览器完成授权', exchange: '正在交换授权凭据', identity: '正在验证身份', models: '正在读取模型' }[step] || '正在完成授权';
 });
 const dropZone = $('dropZone');

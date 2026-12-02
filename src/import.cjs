@@ -49,6 +49,13 @@ function decodeText(bytes) {
 }
 
 function formatted(value, cell, date1904) {
+  if (value instanceof Date) {
+    const iso = value.toISOString();
+    if (!cell.numFmt || cell.numFmt === 'General') return iso.replace('T00:00:00.000Z', '');
+    const serial = 25569 + value.getTime() / 86400000 - (date1904 ? 1462 : 0);
+    try { return SSF.format(cell.numFmt, serial, { date1904 }); }
+    catch { return iso; }
+  }
   if (typeof value !== 'number' || !cell.numFmt || cell.numFmt === 'General') return cell.text;
   try { return SSF.format(cell.numFmt, value, { date1904 }); }
   catch { return cell.text; }
@@ -57,11 +64,12 @@ function formatted(value, cell, date1904) {
 function cellValue(cell, date1904) {
   const value = cell.value;
   if (value == null) return '';
-  if (value instanceof Date) return { label: value.toISOString().slice(0, 10), date: value.toISOString(), numFmt: cell.numFmt };
+  if (value instanceof Date) return { label: formatted(value, cell, date1904), date: value.toISOString(), numFmt: cell.numFmt };
   if (typeof value === 'object' && cell.formula) {
     const result = cell.result;
     return {
-      formula: cell.formula, result: result instanceof Date ? result.toISOString().slice(0, 10) : result?.error ?? result,
+      formula: cell.formula, result: result instanceof Date ? result.toISOString() : result?.error ?? result,
+      resultType: result instanceof Date ? 'date' : (result?.error ? 'error' : undefined),
       label: result === undefined ? '=' + cell.formula : formatted(result, cell, date1904), numFmt: cell.numFmt
     };
   }

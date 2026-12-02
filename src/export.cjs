@@ -125,7 +125,14 @@ function sheetName(workbook, raw) {
 
 function excelValue(value) {
   if (typeof value !== 'object' || value == null) return value;
-  if (value.formula) return { formula: value.formula, result: value.result };
+  if (value.formula) {
+    let result = value.result;
+    if (result !== undefined) {
+      if (value.resultType === 'date') result = new Date(result);
+      if (value.resultType === 'error') result = { error: result };
+    }
+    return { formula: value.formula, result };
+  }
   if (value.date) return new Date(value.date);
   if (typeof value.number === 'number') return value.number;
   return shown(value);
