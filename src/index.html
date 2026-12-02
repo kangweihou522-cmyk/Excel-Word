@@ -32,7 +32,11 @@
       </section>
 
       <section class="conversion" id="dropZone" aria-label="输入与输出格式">
-        <div class="format"><span id="inputIcon" class="file-symbol excel">X</span><div><small>输入文件</small><strong id="sourceName">研究项目进度.xlsx</strong></div></div>
+        <div class="format">
+          <span id="inputIcon" class="file-symbol excel">X</span>
+          <div class="input-name"><small>输入文件</small><strong id="sourceName">研究项目进度.xlsx</strong></div>
+          <button type="button" id="removeInput" class="plain danger" aria-label="移除当前输入" title="从工作台移除当前输入">移除</button>
+        </div>
         <span class="format-arrow" aria-hidden="true">→</span>
         <label class="format output"><span id="outputIcon" class="file-symbol word">W</span><span><small>输出格式</small><select id="output" aria-label="输出格式"><option value="docx">Word · DOCX</option><option value="xlsx">Excel · XLSX</option><option value="pptx">PowerPoint · PPTX</option><option value="csv">CSV 表格</option><option value="txt">纯文本 · TXT</option><option value="png">PNG 图片</option></select></span></label>
       </section>

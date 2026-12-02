@@ -1,7 +1,7 @@
 {
   "name": "excel-word-workbench",
   "productName": "Excel Word Workbench",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "private": true,
   "license": "AGPL-3.0-only",
   "description": "本地 Office 文档转换、排版和 ChatGPT工作台",

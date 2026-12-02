@@ -58,6 +58,8 @@ small { font-size: 11px; }
 .conversion.drag { outline: 2px dashed var(--green); outline-offset: 4px; border-radius: 10px; }
 .format { display: flex; align-items: center; gap: 12px; background: #fff; border: 1px solid var(--line); border-radius: 12px; min-width: 0; padding: 12px 15px; }
 .format div, .format > span:last-child { min-width: 0; }
+.input-name { flex: 1; }
+#removeInput { flex-shrink: 0; white-space: nowrap; }
 .format small { color: var(--muted); font-size: 11px; display: block; margin-bottom: 3px; }
 .format strong { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 13px; }
 .file-symbol { flex: 0 0 34px; height: 36px; display: grid; place-items: center; font-size: 15px; border-radius: 8px; font-weight: 780; background: #eceee9; color: #41544a; }
@@ -77,8 +79,10 @@ select, input[type="number"], input[type="color"], textarea { border: 1px solid 
 .section-tab { border: 0; color: var(--subtle); background: transparent; padding: 9px 11px; font-size: 12px; white-space: nowrap; border-bottom: 2px solid transparent; }
 .section-tab.active { border-color: var(--green); color: var(--green); font-weight: 700; }
 .content { max-height: 385px; overflow: auto; min-height: 190px; scrollbar-width: thin; }
+.empty-preview { display: grid; place-items: center; min-height: 190px; padding: 15px; color: var(--subtle); text-align: center; }
 .table-controls, .image-controls, .text-controls { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; padding: 8px 13px; }
 .table-controls .check { margin-right: auto; }
+.remove-block { margin-left: auto; }
 .table-wrap { overflow: auto; }
 table { border-spacing: 0; width: 100%; text-align: left; table-layout: fixed; }
 .data-table th, .data-table td { padding: 0; border-right: 1px solid #e7ebe6; border-bottom: 1px solid #e7ebe6; vertical-align: middle; }
@@ -138,6 +142,7 @@ dialog::backdrop { background: #101d16a6; }
 dialog p { margin-bottom: 13px; }
 .notice { position: fixed; bottom: 19px; left: 50%; transform: translateX(-50%); z-index: 5; padding: 11px 15px; max-width: min(700px, 90vw); background: #203d31; color: #fff; border-radius: 9px; font-size: 13px; box-shadow: 0 6px 20px #12281b30; }
 .notice.error { background: #8f372e; }
+.notice .undo { margin-left: 9px; background: transparent; border: 0; padding: 2px 4px; color: #fff; text-decoration: underline; }
 @media (max-width: 1190px) {
   .shell { grid-template-columns: 151px minmax(0, 1fr) 285px; }
   .shell.no-chat { grid-template-columns: 151px minmax(0, 1fr); }
